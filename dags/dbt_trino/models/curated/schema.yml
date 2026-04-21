@@ -1,0 +1,63 @@
+
+version: 2
+
+models:
+  - name: dim_player
+    columns:
+      - name: player_id
+        data_tests:
+          - not_null
+          - unique
+      - name: player_name
+        data_tests:
+          - not_null
+
+  - name: dim_guild
+    columns:
+      - name: guild_id
+        data_tests:
+          - not_null
+          - unique
+      - name: guild_name
+        data_tests:
+          - not_null
+
+  - name: dim_item
+    columns:
+      - name: item_uid
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fact_player_snapshot
+    columns:
+      - name: snapshot_ts_utc
+        data_tests:
+          - not_null
+      - name: player_id
+        data_tests:
+          - not_null
+
+  - name: fact_player_ranking
+    columns:
+      - name: metric_name
+        data_tests:
+          - not_null
+      - name: rank_position
+        data_tests:
+          - not_null
+
+  - name: fact_guild_membership_event
+    columns:
+      - name: event_date
+        data_tests:
+          - not_null
+      - name: membership_action
+        data_tests:
+          - not_null
+
+  - name: fact_event_calendar
+    columns:
+      - name: event_slug
+        data_tests:
+          - not_null

@@ -1,0 +1,132 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'my_dbt_trino'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'dbt_trino'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+# In this example config, we tell dbt to build all models in the example/
+# directory as views. These settings can be overridden in the individual model
+# files using the `{{ config(...) }}` macro.
+
+seeds:
+  my_dbt_trino:
+    +schema: landing
+    titansdb_players:
+      +column_types:
+        snapshot_ts_utc: varchar
+        source_page: integer
+        player_id: varchar
+        player_name: varchar
+        player_level: integer
+        guild_name: varchar
+        networth_raw: varchar
+        networth_value: double
+        investments_raw: varchar
+        investments_value: double
+        help_count: integer
+        bounty_count: integer
+        collection_count: integer
+        mastered_count: integer
+        prestige_count: integer
+        vip_status: varchar
+    titansdb_guilds:
+      +column_types:
+        snapshot_ts_utc: varchar
+        source_page: integer
+        guild_id: varchar
+        guild_name: varchar
+        guild_level: integer
+        networth_raw: varchar
+        networth_value: double
+        population_raw: varchar
+        population_current: integer
+        population_capacity: integer
+        join_status: varchar
+        join_min_level_raw: varchar
+        join_min_level: integer
+        join_min_invest_raw: varchar
+        join_min_invest_value: double
+        lb_banned_note: varchar
+    titansdb_items:
+      +column_types:
+        snapshot_ts_utc: varchar
+        item_uid: varchar
+        item_name: varchar
+        tier: integer
+        item_type_code: varchar
+        xp: integer
+        value: bigint
+        atk: integer
+        def: integer
+        hp: integer
+        eva: double
+        crit: double
+        element_affinity: varchar
+        resource1: varchar
+        resource2: varchar
+        resource3: varchar
+    titansdb_rankings:
+      +column_types:
+        snapshot_ts_utc: varchar
+        metric_name: varchar
+        source_page: integer
+        rank_position: integer
+        player_id: varchar
+        player_name: varchar
+        player_level: integer
+        guild_name: varchar
+        metric_value_raw: varchar
+        metric_value: double
+    titansdb_events:
+      +column_types:
+        snapshot_ts_utc: varchar
+        event_slug: varchar
+        event_type: varchar
+        event_name: varchar
+        date_range_raw: varchar
+        start_date: varchar
+        end_date: varchar
+        is_live: varchar
+    titansdb_guild_membership_events:
+      +column_types:
+        snapshot_ts_utc: varchar
+        guild_id: varchar
+        guild_numeric_id: bigint
+        guild_name: varchar
+        event_date: varchar
+        player_id: varchar
+        player_name: varchar
+        player_previous_name: varchar
+        membership_action: varchar
+
+models:
+  my_dbt_trino:
+    staging:
+      +tags: staging
+      +schema: staging
+
+    curated:
+      +tags: curated
+      +schema: curated

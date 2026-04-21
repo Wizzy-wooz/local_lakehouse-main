@@ -1,0 +1,11 @@
+services:
+  trino-coordinator:
+    image: trinodb/trino:476
+    container_name: trino-coordinator
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./trino_config/coordinator/config.properties:/etc/trino/config.properties
+      - ./trino_config/coordinator/jvm.config:/etc/trino/jvm.config
+      - ./trino_config/catalog:/etc/trino/catalog
+      - ./trino_config/coordinator/init.sql:/etc/trino/init.sql
