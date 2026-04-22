@@ -1,239 +1,197 @@
 
-# Local Lakehouse
+# Local Lakehouse (Shop Titans)
 
-We will set up a lake house with MinIO as the backend storage, Iceberg as the table format, Project Nessie as the catalog for Iceberg, Trino as the query engine, dbt as the abstraction for SQL transformation, and finally, Airflow to glue everything together. For the sample data, we will use five input tables from the AdventureWorks sample dataset: product, product_category, product_subcategory, sale, and territories.
-<img width="986" height="624" alt="image" src="https://github.com/user-attachments/assets/802f9857-0112-4296-a13a-d2e2c5fdb697" />
+This project runs a local lakehouse stack for Shop Titans analytics using TitansDB as the upstream source.
+It ingests live data pages, builds Iceberg tables with dbt, orchestrates everything with Airflow, and exposes query/BI access through Trino and Superset.
 
-# Tech Stacks
+## End-to-End Architecture
 
-## **1. MinIO (Object Storage Layer)**
+```mermaid
+flowchart LR
+    U["User"]
 
-* **What it is:** MinIO is an open-source, high-performance, S3-compatible object storage system.
-* **What it does**
+    subgraph External["External Source"]
+        TDB["TitansDB website"]
+    end
 
-  * Serves as the **storage backend**.
-  * Stores raw and transformed data files (Parquet, ORC, Avro, JSON, etc.).
-  * Provides S3 APIs for Iceberg, Nessie, Trino, and other tools to interact seamlessly.
-* **Think of it as:** the **data lake foundation**, where all your raw and curated datasets live.
+    subgraph Orch["Airflow DAG: dbt_pipeline"]
+        A1["prepare_titansdb_seeds<br/>fetch_titansdb_data.py"]
+        A2["dbt seed --full-refresh"]
+        A3["dbt run"]
+        A4["dbt test"]
+        A1 --> A2 --> A3 --> A4
+    end
 
----
+    subgraph LocalFiles["Local Files"]
+        CSV["dags/dbt_trino/seeds/*.csv"]
+        SQLITE["data/shop_titans.db<br/>(optional direct Superset source)"]
+    end
 
-## **2. Apache Iceberg (Table Format)**
+    subgraph Lakehouse["Lakehouse Core"]
+        TRINO["Trino (iceberg catalog)"]
+        NESSIE["Project Nessie catalog"]
+        ICEBERG["Iceberg tables<br/>landing / staging / curated"]
+        MINIO["MinIO bucket: local-lakehouse"]
+    end
 
-* **What it is:** Iceberg is an **open table format** that adds structure and transactional guarantees on top of object storage.
-* **What it does**
+    subgraph BI["Analytics Layer"]
+        SUPERSET["Superset"]
+    end
 
-  * Defines tables on MinIO files.
-  * Manages schemas, partitions, and snapshots.
-  * Supports **ACID transactions** and **time travel**.
-  * Handles **schema evolution** without breaking queries.
-* **Think of it as:** the **table layer** that makes your lake behave like a database.
-
----
-
-## **3. Project Nessie (Catalog / Git-like Control for Iceberg)**
-
-* **What it is:** Nessie is a **versioned catalog for Iceberg tables**, similar to Git but for data.
-* **What it does**
-
-  * Tracks metadata pointers for Iceberg tables.
-  * Enables **branching, tagging, commits** for your data lake.
-  * Allows experimentation (branches) and reproducibility (pinning to commits).
-* **Think of it as:** the **metadata brain** for your Iceberg tables in MinIO.
-
----
-
-## **4. Trino (Query Engine)**
-
-* **What it is:** Trino is a **distributed SQL query engine** for fast, interactive analytics.
-* **What it does**
-
-  * Connects to Nessie/Iceberg to discover tables.
-  * Executes SQL directly on MinIO data.
-  * Joins Iceberg tables with external sources (Postgres, Kafka, Elastic, etc.).
-  * Scales out with workers for parallel processing.
-* **Think of it as:** the **query engine** that powers analytics over your lakehouse.
-
----
-
-## **5. dbt (SQL Transformation Layer)**
-
-* **What it is:** dbt (data build tool) is a **SQL-based transformation framework**.
-* **What it does**
-
-  * Lets you write **modular SQL models** that are version-controlled.
-  * Compiles SQL transformations and executes them in Trino.
-  * Supports testing, documentation, and lineage tracking.
-  * Turns raw Iceberg tables into **curated, analytics-ready models**.
-* **Think of it as:** the **analytics engineering layer** where transformations and business logic live.
-
----
-
-## **6. Apache Airflow (Orchestration Layer)**
-
-* **What it is:** Airflow is a **workflow orchestrator** for managing data pipelines.
-* **What it does**
-
-  * Schedules and runs workflows (DAGs).
-  * Automates the flow: ingestion → transformation → analytics.
-  * Orchestrates MinIO (ingestion), Iceberg (tables), dbt (transformations), and Trino (queries).
-  * Provides monitoring, retries, and alerting.
-* **Think of it as:** the **glue** that coordinates all components into repeatable pipelines.
-
----
-
-## **How They Work Together (Big Picture)**
-
-1. **MinIO** → stores raw data files.
-2. **Iceberg** → defines tables over those files.
-3. **Nessie** → manages table metadata and versioning.
-4. **Trino** → queries Iceberg tables in MinIO.
-5. **dbt** → defines and runs SQL transformations inside Trino.
-6. **Airflow** → orchestrates ingestion, transformations, and queries into reliable workflows.
-
-### **Flow:**
-
-User / Pipeline → **Airflow** (DAGs) → **dbt** (SQL transformations) → **Trino** (query execution) → **Nessie** (catalog) → **Iceberg** (table format) → **MinIO** (storage).
-Would you like me to also **sketch an architecture diagram** of this full stack (with arrows showing the flow) so you can visualize how dbt and Airflow fit into the lakehouse?
-
-I'll analyze the project structure and provide a comprehensive tree with explanations for each component.
-
-[9 tools called]
-
-Now let me read a few more key files to complete the picture:
-
-[4 tools called]
-
-Perfect! Now I have a comprehensive understanding of the project structure. Let me create a detailed project structure tree with explanations.
-
-# Project Structure Tree
-
-```
-local_lakehouse/
-├── 📋 manage-lakehouse.sh                 # Main orchestration script to start/stop all services
-├── 🐳 docker-compose-airflow.yaml         # Airflow orchestration services (scheduler, worker, webserver, etc.)
-├── 🐳 docker-compose-lake.yaml            # Data lake infrastructure (MinIO + Nessie)
-├── 🐳 docker-compose-trino.yaml           # Trino query engine (coordinator + workers)
-├── 🐳 Dockerfile                          # Custom Airflow image with dbt dependencies
-├── 📄 requirements-airflow.txt            # Airflow dependencies
-├── 📄 requirements-dbt.txt                # dbt dependencies (dbt-trino, dbt-core)
-├── 📖 README.md                           # Project documentation and architecture overview
-│
-├── 🎯 dags/                               # Airflow DAGs and workflows
-│   ├── 🔧 custom_operator/
-│   │   ├── __pycache__/                   # Python bytecode cache
-│   │   └── dbt_operator.py                # Custom Airflow operator for dbt Core execution
-│   ├── dbt_dag.py                         # Main Airflow DAG orchestrating dbt pipeline
-│   │
-│   └── 🏗️ dbt_trino/                      # dbt project for data transformations
-│       ├── dbt_project.yml                # dbt project configuration
-│       ├── profiles.yml                   # dbt connection profiles (Trino connection)
-│       ├── README.md                      # dbt project documentation
-│       │
-│       ├── 📊 seeds/                      # Raw CSV data files (source data)
-│       │   ├── product_categories.csv     # Product category reference data
-│       │   ├── product_subcategories.csv  # Product subcategory reference data
-│       │   ├── products.csv               # Product master data
-│       │   ├── sales.csv                  # Sales transaction data
-│       │   └── territories.csv            # Territory reference data
-│       │
-│       ├── 🔄 models/                     # dbt transformation models
-│       │   ├── staging/                   # Staging layer (cleaned, standardized data)
-│       │   │   ├── stg_product_categories.sql
-│       │   │   ├── stg_product_subcategories.sql
-│       │   │   ├── stg_products.sql
-│       │   │   ├── stg_sales.sql
-│       │   │   └── stg_territories.sql
-│       │   │
-│       │   └── curated/                   # Curated layer (business logic, analytics-ready)
-│       │       ├── dim_country.sql        # Country dimension table
-│       │       ├── dim_product.sql        # Product dimension table
-│       │       ├── fact_sale.sql          # Sales fact table
-│       │       └── schema.yml             # dbt model documentation and tests
-│       │
-│       ├── 🔍 analyses/                   # Ad-hoc SQL analysis files
-│       ├── 🧪 tests/                      # Custom dbt tests
-│       ├── 📸 snapshots/                  # dbt snapshots for slowly changing dimensions
-│       └── 🔧 macros/                     # dbt macros and reusable SQL functions
-│           └── adjust_schema_name.sql     # Custom macro for schema naming
-│
-└── ⚙️ trino_config/                       # Trino query engine configuration
-    ├── coordinator/                       # Trino coordinator configuration
-    │   ├── config.properties              # Coordinator settings
-    │   └── init.sql                       # Initial schema creation (landing, staging, curated)
-    ├── worker/                            # Trino worker configuration
-    │   └── config.properties              # Worker settings
-    └── catalog/                           # Data catalog configuration
-        └── iceberg.properties             # Iceberg catalog config (connects to Nessie + MinIO)
+    U --> A1
+    U --> SUPERSET
+    TDB --> A1
+    A1 --> CSV
+    CSV --> A2
+    A2 --> TRINO
+    A3 --> TRINO
+    TRINO --> NESSIE
+    TRINO --> ICEBERG
+    ICEBERG --> MINIO
+    SUPERSET --> TRINO
+    SUPERSET --> SQLITE
 ```
 
-## Component Explanations
+## Stack and Roles
 
-### **Infrastructure & Orchestration**
+- **Airflow** orchestrates ingestion + dbt (`prepare_titansdb_seeds -> dbt_seed -> dbt_run -> dbt_test`).
+- **dbt** builds medallion layers on top of Trino (`landing`, `staging`, `curated`).
+- **Trino** is the SQL query engine over Iceberg.
+- **Nessie** is the Iceberg catalog/versioning layer.
+- **Iceberg** is the table format.
+- **MinIO** is the S3-compatible object store.
+- **Superset** provides SQL UI and dashboards (Trino and/or SQLite connections).
 
-* **`manage-lakehouse.sh`**: Master control script that starts services in proper order (lake → trino → airflow) and initializes Trino schemas
+## Data Domain
 
-* **Docker Compose Files**: Separate service definitions for clean separation of concerns
-  * `docker-compose-lake.yaml`: MinIO (S3-compatible storage) + Nessie (Git-like data catalog)
-  * `docker-compose-trino.yaml`: Distributed query engine (1 coordinator + 2 workers)
-  * `docker-compose-airflow.yaml`: Full Airflow setup with Celery executor, Redis, PostgreSQL
+This repo is configured for Shop Titans data from TitansDB.
 
-### **Data Pipeline (dbt)**
+Raw seeds generated by `dags/scripts/fetch_titansdb_data.py`:
 
-* **`dbt_trino/`**: Complete dbt project implementing medallion architecture
-  * **Seeds**: Raw CSV files loaded as Iceberg tables in `landing` schema
-  * **Staging Models**: Data cleaning and standardization in `staging` schema
-  * **Curated Models**: Business logic and dimensional modeling in `curated` schema
-  * **Configuration**: Connects to Trino using `profiles.yml`, schema routing via `dbt_project.yml`
+- `titansdb_players`
+- `titansdb_guilds`
+- `titansdb_items`
+- `titansdb_rankings`
+- `titansdb_events`
+- `titansdb_guild_membership_events`
 
-### **Workflow Orchestration (Airflow)**
+Curated dbt models:
 
-* **`dags/dbt_dag.py`**: Main pipeline DAG that runs `dbt seed` → `dbt run` daily
+- Dimensions: `dim_player`, `dim_guild`, `dim_item`
+- Facts: `fact_player_snapshot`, `fact_player_ranking`, `fact_guild_membership_event`, `fact_event_calendar`
 
-* **`custom_operator/dbt_operator.py`**: Custom Airflow operator wrapping dbt Core CLI for native execution
-* **Custom Dockerfile**: Extends official Airflow image with dbt dependencies
+## Run the Project
 
-### **Query Engine Configuration (Trino)**
+### Prerequisites
 
-* **`trino_config/`**: Complete Trino cluster configuration
-  * **Iceberg Catalog**: Connects to Nessie catalog with MinIO as storage backend
-  * **Coordinator**: Query planning and coordination
-  * **Workers**: Distributed query execution
-  * **Init SQL**: Creates the three-layer schema structure (landing/staging/curated)
+- Docker + Docker Compose
+- ~6GB RAM available for containers
 
-### **Data Architecture Pattern**
+### Start all services
 
-This implements a **Medallion Architecture**:
-
-1. **Bronze/Landing**: Raw CSV data loaded via dbt seeds into Iceberg tables
-2. **Silver/Staging**: Cleaned, standardized data with consistent naming and types  
-3. **Gold/Curated**: Business-ready dimensional model (facts + dimensions) for analytics
-
-The entire stack provides a production-like lakehouse with:
-
-* **ACID transactions** (Iceberg)
-* **Schema evolution** (Iceberg + Nessie)
-* **Version control for data** (Nessie branching)
-* **Distributed SQL processing** (Trino)
-* **Workflow orchestration** (Airflow)
-* **SQL-based transformations** (dbt)
-
-Run
-
-```
+```bash
 ./manage-lakehouse.sh start
 ```
 
-## Optional Browser Query UI (Superset)
+This starts:
 
-Superset is included as a browser SQL editor and BI UI.
+- MinIO + Nessie
+- Trino
+- Airflow (API server, scheduler, workers, postgres, redis)
+- Superset
 
-- URL: `http://localhost:8088`
-- Login: `admin` / `admin`
+### Stop all services
 
-To connect Superset to Trino from **Settings -> Database Connections -> + Database**,
-use this SQLAlchemy URI:
-
+```bash
+./manage-lakehouse.sh stop
 ```
-trino://batman@trino-coordinator:8080/iceberg/curated
+
+## Local URLs and Credentials
+
+- MinIO Console: `http://localhost:9001` (`admin` / `password`)
+- Trino UI: `http://localhost:8080`
+- Airflow UI: `http://localhost:8081` (`airflow` / `airflow`)
+- Nessie API: `http://localhost:19120`
+- Superset UI: `http://localhost:8088` (`admin` / `admin`)
+
+## Run the Pipeline
+
+### Option A: from Airflow UI
+
+1. Open `http://localhost:8081`
+2. Unpause DAG `dbt_pipeline`
+3. Trigger a run
+4. Wait for all tasks to pass
+
+### Option B: from terminal
+
+```bash
+docker exec -it airflow-apiserver airflow dags unpause dbt_pipeline
+docker exec -it airflow-apiserver airflow dags trigger dbt_pipeline
 ```
+
+## Query the Data
+
+### Trino CLI
+
+```bash
+docker exec -it trino-coordinator trino --catalog iceberg --schema curated
+```
+
+Example queries:
+
+```sql
+show tables;
+select * from fact_player_ranking limit 20;
+select * from fact_guild_membership_event where lower(guild_name) = 'rawrbeastia' limit 50;
+```
+
+### SQLite snapshot (optional)
+
+The repo includes a local SQLite file at `data/shop_titans.db` with raw TitansDB tables.
+
+```bash
+sqlite3 data/shop_titans.db ".tables"
+```
+
+## Superset Connections
+
+### Trino (curated lakehouse)
+
+Use this SQLAlchemy URI:
+
+```text
+trino://shopkeeper@trino-coordinator:8080/iceberg/curated
+```
+
+### SQLite (local file)
+
+Use this SQLAlchemy URI:
+
+```text
+sqlite:////app/local_data/shop_titans.db
+```
+
+## Configuration Knobs
+
+Ingestion behavior can be tuned with environment variables consumed by `fetch_titansdb_data.py`:
+
+- `TITANSDB_BASE_URL` (default `https://www.titansdb.com`)
+- `TITANSDB_GUILD_IDS` (default includes `667c6ed6af0917e19b4093b0`)
+- `TITANSDB_RANK_FIELDS` (default `networth,investments,starpower`)
+- `TITANSDB_PLAYERS_PAGE_LIMIT` (default `2`)
+- `TITANSDB_GUILDS_PAGE_LIMIT` (default `2`)
+- `TITANSDB_RANK_PAGE_LIMIT` (default `1`)
+
+## Project Layout
+
+- `manage-lakehouse.sh`: lifecycle script for full stack.
+- `docker-compose-lake.yaml`: MinIO + Nessie.
+- `docker-compose-trino.yaml`: Trino coordinator.
+- `docker-compose-airflow.yaml`: Airflow runtime + Redis + Postgres.
+- `docker-compose-superset.yaml`: Superset service.
+- `dags/dbt_dag.py`: Airflow DAG orchestration.
+- `dags/scripts/fetch_titansdb_data.py`: TitansDB ingestion.
+- `dags/dbt_trino/`: dbt project (seeds + models + tests).
+- `trino_config/`: Trino and Iceberg catalog configuration.
+- `data/shop_titans.db`: local SQLite snapshot for ad-hoc analytics.

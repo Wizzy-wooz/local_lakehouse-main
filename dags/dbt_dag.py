@@ -9,7 +9,7 @@ DBT_PROJECT_PATH = f"{settings.DAGS_FOLDER}/dbt_trino"
 
 
 default_args = {
-    'owner': 'batman',
+    'owner': 'shopkeeper',
     'depends_on_past': False,
     'email_on_failure': False,
     'email_on_retry': False,

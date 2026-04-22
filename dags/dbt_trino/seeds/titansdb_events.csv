@@ -1,31 +1,31 @@
 snapshot_ts_utc,event_slug,event_type,event_name,date_range_raw,start_date,end_date,is_live
-2026-04-21T18:10:34+00:00,reward86,lost_city_of_gold,Lost City of Gold #86,"Apr 17 → Apr 21, 2026",2026-04-17,2026-04-21,False
-2026-04-21T18:10:34+00:00,reward85,lost_city_of_gold,Lost City of Gold #85,"Mar 20 → Mar 24, 2026",2026-03-20,2026-03-24,False
-2026-04-21T18:10:34+00:00,reward84,lost_city_of_gold,Lost City of Gold #84,"Feb 13 → Feb 17, 2026",2026-02-13,2026-02-17,False
-2026-04-21T18:10:34+00:00,reward83,lost_city_of_gold,Lost City of Gold #83,"Jan 16 → Jan 20, 2026",2026-01-16,2026-01-20,False
-2026-04-21T18:10:34+00:00,reward82,lost_city_of_gold,Lost City of Gold #82,"Dec 19 → Dec 23, 2025",2025-12-19,2025-12-23,False
-2026-04-21T18:10:34+00:00,reward81,lost_city_of_gold,Lost City of Gold #81,"Nov 21 → Nov 25, 2025",2025-11-21,2025-11-25,False
-2026-04-21T18:10:34+00:00,reward80,lost_city_of_gold,Lost City of Gold #80,"Oct 24 → Oct 28, 2025",2025-10-24,2025-10-28,False
-2026-04-21T18:10:34+00:00,reward79,lost_city_of_gold,Lost City of Gold #79,"Sep 26 → Sep 30, 2025",2025-09-26,2025-09-30,False
-2026-04-21T18:10:34+00:00,reward78,lost_city_of_gold,Lost City of Gold #78,"Aug 29 → Sep 02, 2025",2025-08-29,2025-09-02,False
-2026-04-21T18:10:34+00:00,reward77,lost_city_of_gold,Lost City of Gold #77,"Aug 01 → Aug 05, 2025",2025-08-01,2025-08-05,False
-2026-04-21T18:10:34+00:00,king73,kings_caprice,King's Caprice #73,"Mar 26 → Apr 02, 2026",2026-03-26,2026-04-02,False
-2026-04-21T18:10:34+00:00,king72,kings_caprice,King's Caprice #72,"Feb 26 → Mar 05, 2026",2026-02-26,2026-03-05,False
-2026-04-21T18:10:34+00:00,king71,kings_caprice,King's Caprice #71,"Jan 22 → Jan 29, 2026",2026-01-22,2026-01-29,False
-2026-04-21T18:10:34+00:00,king70,kings_caprice,King's Caprice #70,"Dec 25 → Jan 01, 2026",2025-12-25,2026-01-01,False
-2026-04-21T18:10:34+00:00,king69,kings_caprice,King's Caprice #69,"Nov 27 → Dec 04, 2025",2025-11-27,2025-12-04,False
-2026-04-21T18:10:34+00:00,king68,kings_caprice,King's Caprice #68,"Oct 30 → Nov 06, 2025",2025-10-30,2025-11-06,False
-2026-04-21T18:10:34+00:00,king67,kings_caprice,King's Caprice #67,"Oct 02 → Oct 09, 2025",2025-10-02,2025-10-09,False
-2026-04-21T18:10:34+00:00,king66,kings_caprice,King's Caprice #66,"Sep 04 → Sep 11, 2025",2025-09-04,2025-09-11,False
-2026-04-21T18:10:34+00:00,king65,kings_caprice,King's Caprice #65,"Aug 07 → Aug 14, 2025",2025-08-07,2025-08-14,False
-2026-04-21T18:10:34+00:00,king64,kings_caprice,King's Caprice #64,"Jul 10 → Jul 17, 2025",2025-07-10,2025-07-17,False
-2026-04-21T18:10:34+00:00,dragon50,dragons_invasion,Dragon Invasion #50,"Apr 09 → Apr 14, 2026",2026-04-09,2026-04-14,False
-2026-04-21T18:10:34+00:00,dragon49,dragons_invasion,Dragon Invasion #49,"Mar 12 → Mar 17, 2026",2026-03-12,2026-03-17,False
-2026-04-21T18:10:34+00:00,dragon48,dragons_invasion,Dragon Invasion #48,"Feb 05 → Feb 10, 2026",2026-02-05,2026-02-10,False
-2026-04-21T18:10:34+00:00,dragon47,dragons_invasion,Dragon Invasion #47,"Jan 08 → Jan 13, 2026",2026-01-08,2026-01-13,False
-2026-04-21T18:10:34+00:00,dragon46,dragons_invasion,Dragon Invasion #46,"Dec 11 → Dec 16, 2025",2025-12-11,2025-12-16,False
-2026-04-21T18:10:34+00:00,dragon45,dragons_invasion,Dragon Invasion #45,"Nov 13 → Nov 18, 2025",2025-11-13,2025-11-18,False
-2026-04-21T18:10:34+00:00,dragon44,dragons_invasion,Dragon Invasion #44,"Oct 16 → Oct 21, 2025",2025-10-16,2025-10-21,False
-2026-04-21T18:10:34+00:00,dragon43,dragons_invasion,Dragon Invasion #43,"Sep 18 → Sep 23, 2025",2025-09-18,2025-09-23,False
-2026-04-21T18:10:34+00:00,dragon42,dragons_invasion,Dragon Invasion #42,"Aug 21 → Aug 26, 2025",2025-08-21,2025-08-26,False
-2026-04-21T18:10:34+00:00,dragon41,dragons_invasion,Dragon Invasion #41,"Jul 24 → Jul 29, 2025",2025-07-24,2025-07-29,False
+2026-04-22T18:10:34+00:00,reward86,lost_city_of_gold,Lost City of Gold #86,"Apr 17 → Apr 21, 2026",2026-04-17,2026-04-21,False
+2026-04-22T18:10:34+00:00,reward85,lost_city_of_gold,Lost City of Gold #85,"Mar 20 → Mar 24, 2026",2026-03-20,2026-03-24,False
+2026-04-22T18:10:34+00:00,reward84,lost_city_of_gold,Lost City of Gold #84,"Feb 13 → Feb 17, 2026",2026-02-13,2026-02-17,False
+2026-04-22T18:10:34+00:00,reward83,lost_city_of_gold,Lost City of Gold #83,"Jan 16 → Jan 20, 2026",2026-01-16,2026-01-20,False
+2026-04-22T18:10:34+00:00,reward82,lost_city_of_gold,Lost City of Gold #82,"Dec 19 → Dec 23, 2025",2025-12-19,2025-12-23,False
+2026-04-22T18:10:34+00:00,reward81,lost_city_of_gold,Lost City of Gold #81,"Nov 21 → Nov 25, 2025",2025-11-21,2025-11-25,False
+2026-04-22T18:10:34+00:00,reward80,lost_city_of_gold,Lost City of Gold #80,"Oct 24 → Oct 28, 2025",2025-10-24,2025-10-28,False
+2026-04-22T18:10:34+00:00,reward79,lost_city_of_gold,Lost City of Gold #79,"Sep 26 → Sep 30, 2025",2025-09-26,2025-09-30,False
+2026-04-22T18:10:34+00:00,reward78,lost_city_of_gold,Lost City of Gold #78,"Aug 29 → Sep 02, 2025",2025-08-29,2025-09-02,False
+2026-04-22T18:10:34+00:00,reward77,lost_city_of_gold,Lost City of Gold #77,"Aug 01 → Aug 05, 2025",2025-08-01,2025-08-05,False
+2026-04-22T18:10:34+00:00,king73,kings_caprice,King's Caprice #73,"Mar 26 → Apr 02, 2026",2026-03-26,2026-04-02,False
+2026-04-22T18:10:34+00:00,king72,kings_caprice,King's Caprice #72,"Feb 26 → Mar 05, 2026",2026-02-26,2026-03-05,False
+2026-04-22T18:10:34+00:00,king71,kings_caprice,King's Caprice #71,"Jan 22 → Jan 29, 2026",2026-01-22,2026-01-29,False
+2026-04-22T18:10:34+00:00,king70,kings_caprice,King's Caprice #70,"Dec 25 → Jan 01, 2026",2025-12-25,2026-01-01,False
+2026-04-22T18:10:34+00:00,king69,kings_caprice,King's Caprice #69,"Nov 27 → Dec 04, 2025",2025-11-27,2025-12-04,False
+2026-04-22T18:10:34+00:00,king68,kings_caprice,King's Caprice #68,"Oct 30 → Nov 06, 2025",2025-10-30,2025-11-06,False
+2026-04-22T18:10:34+00:00,king67,kings_caprice,King's Caprice #67,"Oct 02 → Oct 09, 2025",2025-10-02,2025-10-09,False
+2026-04-22T18:10:34+00:00,king66,kings_caprice,King's Caprice #66,"Sep 04 → Sep 11, 2025",2025-09-04,2025-09-11,False
+2026-04-22T18:10:34+00:00,king65,kings_caprice,King's Caprice #65,"Aug 07 → Aug 14, 2025",2025-08-07,2025-08-14,False
+2026-04-22T18:10:34+00:00,king64,kings_caprice,King's Caprice #64,"Jul 10 → Jul 17, 2025",2025-07-10,2025-07-17,False
+2026-04-22T18:10:34+00:00,dragon50,dragons_invasion,Dragon Invasion #50,"Apr 09 → Apr 14, 2026",2026-04-09,2026-04-14,False
+2026-04-22T18:10:34+00:00,dragon49,dragons_invasion,Dragon Invasion #49,"Mar 12 → Mar 17, 2026",2026-03-12,2026-03-17,False
+2026-04-22T18:10:34+00:00,dragon48,dragons_invasion,Dragon Invasion #48,"Feb 05 → Feb 10, 2026",2026-02-05,2026-02-10,False
+2026-04-22T18:10:34+00:00,dragon47,dragons_invasion,Dragon Invasion #47,"Jan 08 → Jan 13, 2026",2026-01-08,2026-01-13,False
+2026-04-22T18:10:34+00:00,dragon46,dragons_invasion,Dragon Invasion #46,"Dec 11 → Dec 16, 2025",2025-12-11,2025-12-16,False
+2026-04-22T18:10:34+00:00,dragon45,dragons_invasion,Dragon Invasion #45,"Nov 13 → Nov 18, 2025",2025-11-13,2025-11-18,False
+2026-04-22T18:10:34+00:00,dragon44,dragons_invasion,Dragon Invasion #44,"Oct 16 → Oct 21, 2025",2025-10-16,2025-10-21,False
+2026-04-22T18:10:34+00:00,dragon43,dragons_invasion,Dragon Invasion #43,"Sep 18 → Sep 23, 2025",2025-09-18,2025-09-23,False
+2026-04-22T18:10:34+00:00,dragon42,dragons_invasion,Dragon Invasion #42,"Aug 21 → Aug 26, 2025",2025-08-21,2025-08-26,False
+2026-04-22T18:10:34+00:00,dragon41,dragons_invasion,Dragon Invasion #41,"Jul 24 → Jul 29, 2025",2025-07-24,2025-07-29,False
